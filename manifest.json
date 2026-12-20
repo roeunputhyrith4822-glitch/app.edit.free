@@ -1,0 +1,10 @@
+{
+  "name": "Wink Ultra HD",
+  "short_name": "Wink Ultra",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090e",
+  "theme_color": "#08090e",
+  "orientation": "portrait"
+}

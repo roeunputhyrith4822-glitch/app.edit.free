@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090e" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Quality Enhancer - Ultra HD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <header class="top-nav">
+        <div class="brand-wrap">
+          <div class="logo">✦</div>
+          <div>
+            <h1>Wink Ultra HD</h1>
+            <p>Photo &amp; Video Enhancer <span class="free-badge">PWA</span></p>
+          </div>
+        </div>
+        <button id="homeToFilesBtn" class="pill-btn" type="button">My Files</button>
+      </header>
+
+      <div class="hero">
+        <h2>Quality Enhancer - Ultra HD</h2>
+        <p>Before / After Split, Timeline, 30m Export &amp; Sound</p>
+        <div class="hero-actions">
+          <button id="goPhotoBtn" class="pri-btn" type="button">Photo Enhancer</button>
+          <button id="goVideoBtn" class="sec-btn" type="button">Video Enhancer</button>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <button class="feat" data-go="video" data-mode-preset="ultra" type="button">
+          <strong>HD+ Ultra HD</strong>
+          <span>Sharpen &amp; clarity</span>
+        </button>
+        <button class="feat" data-go="video" data-mode-preset="portrait" type="button">
+          <strong>☺ Portrait</strong>
+          <span>Soft glow &amp; lift</span>
+        </button>
+        <button class="feat" data-go="video" data-open-30m="1" type="button">
+          <strong>⏱ 30m Mode</strong>
+          <span>Long video export</span>
+        </button>
+        <button class="feat" data-go="files" type="button">
+          <strong>🗂 My Files</strong>
+          <span>Saved exports</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- EDITOR VIEW -->
+    <section id="view-editor" class="view">
+      <header class="top-nav">
+        <button id="backBtn" class="icon-btn" type="button">‹</button>
+        <button id="comparisonBtn" class="cmp-btn active" type="button">⇄ Comparison</button>
+        <button id="saveBtn" class="save-btn" type="button" disabled>Save</button>
+      </header>
+
+      <div class="stage-wrap">
+        <div id="stage" class="stage">
+          <canvas id="canvas"></canvas>
+          <div id="divider" class="divider" style="left:50%;">
+            <span class="handle">◀ ▶</span>
+          </div>
+          <span class="tag tag-left">Before</span>
+          <span id="afterTag" class="tag tag-right">After</span>
+          <button id="soundBtn" class="sound-chip" type="button" hidden>🔇 Unmute</button>
+        </div>
+
+        <div id="timelineBar" class="timeline-bar" hidden>
+          <button id="playToggleBtn" class="play-mini" type="button">▶</button>
+          <span id="timeReadout" class="time-readout">00:00 / 00:00</span>
+          <input id="seekSlider" type="range" min="0" max="1000" value="0" step="1" />
+        </div>
+      </div>
+
+      <div class="section-title">Quality Enhancer-Ultra HD</div>
+
+      <div class="mode-row" id="modeRow">
+        <button class="mode-btn active" data-preset="original" type="button">
+          <span class="m-ico">▶</span>
+          <small>Original</small>
+        </button>
+        <button class="mode-btn" data-preset="ultra" type="button">
+          <span class="m-ico">HD+</span>
+          <small>Ultra HD</small>
+        </button>
+        <button class="mode-btn" data-preset="portrait" type="button">
+          <span class="m-ico">☺</span>
+          <small>Portrait</small>
+        </button>
+      </div>
+
+      <div class="toggle-bar">
+        <label class="switch-wrap">
+          <input id="longVideoToggle" type="checkbox" />
+          <span class="switch-ui"></span>
+          <span>30m Export</span>
+        </label>
+        <span id="limitReadout" class="limit-readout">Max 03:00</span>
+      </div>
+
+      <button id="intensityBtn" class="intensity-btn" type="button">Enable Intensity</button>
+
+      <div id="intensityBox" class="intensity-box" hidden>
+        <label>
+          <span>Intensity: <strong id="intensityVal">65%</strong></span>
+          <input id="intensitySlider" type="range" min="0" max="100" value="65" />
+        </label>
+      </div>
+
+      <div id="statusText" class="status-text">Upload រូបភាព ឬវីដេអូដើម្បីចាប់ផ្តើម</div>
+
+      <label class="upload-bar">
+        <span>+ Upload Photo / Video</span>
+        <input id="fileInput" type="file" accept="image/*,video/*" hidden />
+      </label>
+    </section>
+
+    <!-- FILES VIEW -->
+    <section id="view-files" class="view">
+      <header class="top-nav">
+        <button id="filesBackBtn" class="icon-btn" type="button">‹</button>
+        <h2>My Files</h2>
+        <button id="clearFilesBtn" class="pill-btn" type="button">Clear</button>
+      </header>
+      <div id="filesList" class="files-list"></div>
+    </section>
+
+    <!-- PROCESSING MODAL -->
+    <div id="processModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-face">☺✦</div>
+        <h3 id="processTitle">Processing 0%</h3>
+        <p id="processTime">00:00 / 00:00</p>
+        <div class="progress-track">
+          <div id="processBar" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <button id="viewLaterBtn" class="ghost-outline" type="button">View later</button>
+        <button id="cancelProcessBtn" class="cancel-link" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" type="button">🏠<span>Home</span></button>
+      <button class="nav-item" data-tab="photo" type="button">🖼<span>Photo</span></button>
+      <button class="nav-item" data-tab="video" type="button">🎞<span>Video</span></button>
+      <button class="nav-item" data-tab="files" type="button">🗂<span>Files</span></button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
